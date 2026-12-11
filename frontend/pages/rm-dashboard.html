@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Workforce Command Center — BenchBridge</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/layout.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <link rel="stylesheet" href="/css/dashboard.css" />
+  <link rel="stylesheet" href="/css/responsive.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="app-sidebar" class="sidebar"></aside>
+    <div class="main-area">
+      <header id="app-topbar" class="topbar"></header>
+      <main class="main-content">
+        <div class="page-header">
+          <div>
+            <h2>Workforce Command Center</h2>
+            <p>Bench intelligence, deployment readiness, and allocation approvals</p>
+          </div>
+          <div class="flex gap-2">
+            <a id="rm-approvals-btn" href="/pages/allocations.html" class="btn btn-teal">Review Approvals</a>
+            <a href="/pages/bench-management.html" class="btn btn-outline">Bench Intelligence</a>
+          </div>
+        </div>
+
+        <div id="rm-kpis" class="kpi-grid-5"></div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3 class="mb-4">Bench Duration Distribution</h3>
+            <div class="chart-box"><canvas id="rm-duration-chart"></canvas></div>
+          </div>
+          <div class="card">
+            <h3 class="mb-4">Department Utilization (%)</h3>
+            <div class="chart-box"><canvas id="rm-dept-chart"></canvas></div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card-flush">
+            <div class="card-header">
+              <h3>Critical Skill Shortages</h3>
+              <a href="/pages/learning-paths.html" class="text-xs font-semibold">Skill Development →</a>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Skill</th><th>Demand</th><th>Bench Supply</th><th>Shortage</th></tr></thead>
+                <tbody id="rm-shortages-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card-flush">
+            <div class="card-header">
+              <h3>Upcoming Resource Demand</h3>
+              <a href="/pages/matching.html" class="text-xs font-semibold">Match Talent →</a>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Project</th><th>Start Date</th><th>Open Seats</th><th>Priority</th></tr></thead>
+                <tbody id="rm-demand-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script type="module" src="/js/dashboard.js"></script>
+</body>
+</html>

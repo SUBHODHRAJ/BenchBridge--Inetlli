@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project Matching Studio — BenchBridge</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/layout.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <link rel="stylesheet" href="/css/dashboard.css" />
+  <link rel="stylesheet" href="/css/responsive.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="app-sidebar" class="sidebar"></aside>
+    <div class="main-area">
+      <header id="app-topbar" class="topbar"></header>
+      <main class="main-content">
+        <div class="page-header">
+          <div>
+            <h2>Intelligent Project Matching &amp; Team Studio</h2>
+            <p>Weighted deterministic scoring with explainable skill breakdowns and What-If team coverage</p>
+          </div>
+          <div class="flex flex-wrap gap-2 items-center">
+            <select id="m-project" class="select" style="width:260px;"></select>
+            <button id="m-run-btn" type="button" class="btn btn-primary"><i data-lucide="sparkles"></i> Run Matching Engine</button>
+            <button id="m-whatif-btn" type="button" class="btn btn-dark hidden"><i data-lucide="users"></i> What-If Team (<span id="m-sel-count">0</span>)</button>
+          </div>
+        </div>
+
+        <div id="whatif-banner" class="banner-dark hidden"></div>
+        <div id="matching-results" style="display:flex;flex-direction:column;gap:14px;"></div>
+      </main>
+    </div>
+  </div>
+  <script type="module" src="/js/matching.js"></script>
+</body>
+</html>

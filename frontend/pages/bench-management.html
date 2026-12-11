@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bench Intelligence — BenchBridge</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/layout.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <link rel="stylesheet" href="/css/dashboard.css" />
+  <link rel="stylesheet" href="/css/responsive.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="app-sidebar" class="sidebar"></aside>
+    <div class="main-area">
+      <header id="app-topbar" class="topbar"></header>
+      <main class="main-content">
+        <div class="page-header">
+          <div>
+            <h2>Bench Intelligence</h2>
+            <p>Monitor unallocated talent, bench duration, and configurable risk thresholds</p>
+          </div>
+        </div>
+
+        <div id="bench-kpis" class="kpi-grid-4"></div>
+
+        <div class="filter-bar" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr));">
+          <select id="b-dept" class="select"><option value="">All Departments</option></select>
+          <input id="b-exp" type="number" step="0.5" min="0" class="input" placeholder="Min Experience (yrs)" />
+          <select id="b-skill" class="select"><option value="">Filter by Skill</option></select>
+          <select id="b-sort" class="select">
+            <option value="durationDesc">Longest Bench Duration First</option>
+            <option value="durationAsc">Shortest Bench Duration First</option>
+          </select>
+        </div>
+
+        <div class="card-flush">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Employee</th>
+                  <th>Department</th>
+                  <th>Exp</th>
+                  <th>Bench Start</th>
+                  <th>Duration</th>
+                  <th>Risk Level</th>
+                  <th>Skills</th>
+                  <th style="text-align:right;">Profile</th>
+                </tr>
+              </thead>
+              <tbody id="bench-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script type="module" src="/js/bench.js"></script>
+</body>
+</html>

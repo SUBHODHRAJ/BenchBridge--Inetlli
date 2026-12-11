@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Users, Audit &amp; Compliance — BenchBridge</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/layout.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <link rel="stylesheet" href="/css/dashboard.css" />
+  <link rel="stylesheet" href="/css/responsive.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="app-sidebar" class="sidebar"></aside>
+    <div class="main-area">
+      <header id="app-topbar" class="topbar"></header>
+      <main class="main-content">
+        <div class="page-header">
+          <div>
+            <h2>Users, Audit &amp; Compliance</h2>
+            <p>Manage user accounts, skill catalog, system thresholds, and compliance audit logs</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3 class="mb-4">User Accounts</h3>
+            <form id="ua-user-form" class="grid-2" style="gap:8px;margin-bottom:14px;">
+              <input id="ua-name" required class="input" placeholder="Full Name" />
+              <input id="ua-email" type="email" required class="input" placeholder="Email" />
+              <input id="ua-pwd" type="password" minlength="6" required class="input" placeholder="Password" />
+              <div class="flex gap-2">
+                <select id="ua-role" class="select">
+                  <option value="RESOURCE_MANAGER">RESOURCE_MANAGER</option>
+                  <option value="PROJECT_MANAGER">PROJECT_MANAGER</option>
+                  <option value="EMPLOYEE">EMPLOYEE</option>
+                  <option value="ADMIN">ADMIN</option>
+                </select>
+                <button type="submit" class="btn btn-primary btn-sm">Add</button>
+              </div>
+            </form>
+            <div id="ua-users-list" style="max-height:260px;overflow-y:auto;"></div>
+          </div>
+
+          <div class="card">
+            <h3 class="mb-4">System Thresholds</h3>
+            <div id="ua-config-list" style="display:flex;flex-direction:column;gap:10px;"></div>
+          </div>
+        </div>
+
+        <div class="card-flush">
+          <div class="card-header"><h3>Recent Audit History</h3></div>
+          <div class="table-wrap">
+            <table class="data-table" style="font-size:0.78rem;">
+              <thead>
+                <tr>
+                  <th>Timestamp</th>
+                  <th>Actor</th>
+                  <th>Action</th>
+                  <th>Entity</th>
+                  <th>Details</th>
+                </tr>
+              </thead>
+              <tbody id="ua-audit-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script type="module" src="/js/users-audit.js"></script>
+</body>
+</html>

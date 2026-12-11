@@ -1,12 +1,19 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>BenchBridge — Workforce Optimization & Project Allocation</title>
-  </head>
-  <body class="bg-slate-50 text-slate-900 antialiased">
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BenchBridge — Redirecting...</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="loading-state">Loading your BenchBridge workspace...</div>
+  <script type="module">
+    import { requireAuth, redirectToRoleHome } from '/js/auth.js';
+    const user = await requireAuth();
+    if (user) {
+      redirectToRoleHome(user.role);
+    }
+  </script>
+</body>
 </html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project Command Center — BenchBridge</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/layout.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <link rel="stylesheet" href="/css/dashboard.css" />
+  <link rel="stylesheet" href="/css/responsive.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="app-sidebar" class="sidebar"></aside>
+    <div class="main-area">
+      <header id="app-topbar" class="topbar"></header>
+      <main class="main-content">
+        <div class="page-header">
+          <div>
+            <h2>Project Command Center</h2>
+            <p>Staffing progress, open skill requirements, and candidate matching for your projects</p>
+          </div>
+          <div class="flex gap-2">
+            <a href="/pages/projects.html" class="btn btn-primary">Manage Portfolio</a>
+            <a href="/pages/matching.html" class="btn btn-outline">Matching Studio</a>
+          </div>
+        </div>
+
+        <div id="pm-kpis" class="kpi-grid-5"></div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3 class="mb-4">Open Technical Skill Requirements</h3>
+            <div class="chart-box"><canvas id="pm-skills-chart"></canvas></div>
+          </div>
+          <div class="card">
+            <h3 class="mb-4">Candidate Matching Distribution</h3>
+            <div class="chart-box"><canvas id="pm-match-chart"></canvas></div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card-flush">
+            <div class="card-header">
+              <h3>Upcoming Project Start Dates</h3>
+              <a href="/pages/project-details.html" class="text-xs font-semibold">Edit Requirements →</a>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Project</th><th>Start Date</th><th>Open Seats</th><th>Priority</th></tr></thead>
+                <tbody id="pm-starts-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card-flush">
+            <div class="card-header">
+              <h3>Project Staffing &amp; Skill Coverage</h3>
+              <a href="/pages/matching.html" class="text-xs font-semibold">Team Studio →</a>
+            </div>
+            <div id="pm-coverage-list" style="padding:16px 20px;display:flex;flex-direction:column;gap:14px;"></div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script type="module" src="/js/dashboard.js"></script>
+</body>
+</html>

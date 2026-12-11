@@ -1,6 +1,6 @@
 # BenchBridge — Intelligent Employee Bench Management, Skill Development & Project Allocation Platform
 
-BenchBridge is an enterprise workforce optimization platform built with **Java 21**, **Spring Boot 3**, **MySQL 8.0**, and **React + Vite + Tailwind CSS**. It transforms unallocated bench employees into project-ready talent using a deterministic, explainable, rule-based matching engine, automated skill-gap analysis, personalized learning roadmaps, readiness simulation, and manager-controlled resource allocation.
+BenchBridge is an enterprise workforce optimization platform built with **Java 21**, **Spring Boot 3**, **MySQL 8.0**, and **HTML5, CSS3, and Vanilla JavaScript (ES6+)** using the native Fetch API, Chart.js, and Lucide Icons. It transforms unallocated bench employees into project-ready talent using a deterministic, explainable, rule-based matching engine, automated skill-gap analysis, personalized learning roadmaps, readiness simulation, and manager-controlled resource allocation.
 
 ---
 
@@ -17,7 +17,7 @@ BenchBridge is an enterprise workforce optimization platform built with **Java 2
 7. **Personalized Learning Path Planner** — Maps skill gaps to database-backed learning resources, tracks progress (`NOT_STARTED`, `IN_PROGRESS`, `COMPLETED`), and supports reassessment requests without auto-upgrading proficiency.
 8. **Bench-to-Project Readiness Simulator** — Simulates training impact on compatibility score without altering actual employee records.
 9. **Transactional Resource Allocation** — Shortlist, approval, headcount enforcement, double-allocation prevention, automatic `BENCH -> ALLOCATED` transition, and audit history.
-10. **Workforce Analytics & What-If Team Analysis** — Real-time Recharts dashboards, skill demand vs. bench supply shortage analysis, and multi-candidate team coverage simulation.
+10. **Workforce Analytics & What-If Team Analysis** — Real-time Chart.js dashboards, skill demand vs. bench supply shortage analysis, and multi-candidate team coverage simulation.
 
 ---
 
@@ -74,21 +74,17 @@ mvn spring-boot:run
 ```
 Backend runs at `http://localhost:8080`.
 
-### 3. Run Frontend
+### 3. Run Frontend (Static HTML/CSS/JS)
 ```bash
 cd frontend
-npm install
-npm run dev
+npx --yes serve . -l 5173
 ```
-Frontend runs at `http://localhost:5173` (proxying `/api` to `http://localhost:8080`).
+(Or use Python `python -m http.server 5173` or VS Code Live Server on port 5173.)
+Frontend runs at `http://localhost:5173` and communicates directly with `http://localhost:8080/api`.
 
-### 4. Production Build & Tests
+### 4. Backend Tests
 ```bash
-# Backend unit & integration tests
 cd backend && mvn test
-
-# Frontend production bundle
-cd frontend && npm run build
 ```
 
 ---

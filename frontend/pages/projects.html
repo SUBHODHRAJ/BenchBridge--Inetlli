@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects — BenchBridge</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/layout.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <link rel="stylesheet" href="/css/dashboard.css" />
+  <link rel="stylesheet" href="/css/responsive.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="app-sidebar" class="sidebar"></aside>
+    <div class="main-area">
+      <header id="app-topbar" class="topbar"></header>
+      <main class="main-content">
+        <div class="page-header">
+          <div>
+            <h2 id="proj-title">Projects &amp; Staffing Demand</h2>
+            <p id="proj-sub">Review project skill requirements and staffing demand</p>
+          </div>
+          <button id="create-proj-btn" class="btn btn-primary hidden" type="button">
+            <i data-lucide="plus"></i> Create Project
+          </button>
+        </div>
+
+        <div class="filter-bar" style="grid-template-columns:1fr 220px;">
+          <input id="p-search" type="text" class="input" placeholder="Search project name, client, code..." />
+          <select id="p-status" class="select">
+            <option value="">All Statuses</option>
+            <option value="PLANNING">PLANNING</option>
+            <option value="OPEN">OPEN</option>
+            <option value="STAFFING">STAFFING</option>
+            <option value="ACTIVE">ACTIVE</option>
+            <option value="COMPLETED">COMPLETED</option>
+          </select>
+        </div>
+
+        <div id="projects-grid" class="grid-2"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Create Project Modal -->
+  <div id="proj-modal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Create New Project</h3>
+        <button id="close-proj-modal" type="button" class="btn btn-outline btn-sm">✕</button>
+      </div>
+      <form id="create-proj-form" style="display:flex;flex-direction:column;gap:12px;">
+        <div class="grid-2" style="margin-bottom:0;gap:12px;">
+          <input id="np-code" required class="input" placeholder="Code (e.g. PRJ-106)" />
+          <input id="np-name" required class="input" placeholder="Project Name" />
+        </div>
+        <div class="grid-2" style="margin-bottom:0;gap:12px;">
+          <input id="np-client" required class="input" placeholder="Client Name" />
+          <input id="np-domain" required class="input" value="Java Backend Development" placeholder="Technology Domain" />
+        </div>
+        <textarea id="np-desc" rows="2" class="textarea" placeholder="Description"></textarea>
+        <div class="grid-2" style="margin-bottom:0;gap:12px;">
+          <input id="np-start" type="date" required class="input" />
+          <input id="np-headcount" type="number" min="1" required class="input" value="2" placeholder="Required Employees" />
+        </div>
+        <div class="grid-2" style="margin-bottom:0;gap:12px;">
+          <input id="np-minexp" type="number" step="0.5" min="0" required class="input" value="3.0" placeholder="Min Exp (yrs)" />
+          <select id="np-prio" class="select">
+            <option value="CRITICAL">CRITICAL</option>
+            <option value="HIGH" selected>HIGH</option>
+            <option value="MEDIUM">MEDIUM</option>
+            <option value="LOW">LOW</option>
+          </select>
+        </div>
+
+        <div style="border-top:1px solid var(--border-color);padding-top:12px;">
+          <div class="flex justify-between items-center mb-2">
+            <span class="text-sm font-semibold">Skill Requirements <span id="np-weight-status" class="text-xs"></span></span>
+            <button id="add-req-row-btn" type="button" class="btn btn-outline btn-sm">+ Add Skill</button>
+          </div>
+          <div id="np-req-rows" style="display:flex;flex-direction:column;gap:8px;max-height:190px;overflow-y:auto;"></div>
+        </div>
+
+        <div class="flex gap-2" style="justify-content:flex-end;">
+          <button id="cancel-proj-modal" type="button" class="btn btn-outline">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Project</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="/js/projects.js"></script>
+</body>
+</html>

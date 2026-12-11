@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Employees — BenchBridge</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/layout.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <link rel="stylesheet" href="/css/dashboard.css" />
+  <link rel="stylesheet" href="/css/responsive.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="app-sidebar" class="sidebar"></aside>
+    <div class="main-area">
+      <header id="app-topbar" class="topbar"></header>
+      <main class="main-content">
+        <div class="page-header">
+          <div>
+            <h2 id="emp-page-title">Employee Workforce Directory</h2>
+            <p id="emp-page-sub">Search workforce profiles, skill matrices, and availability</p>
+          </div>
+          <button id="add-emp-btn" class="btn btn-primary hidden" type="button">
+            <i data-lucide="plus"></i> Add Employee
+          </button>
+        </div>
+
+        <div class="filter-bar" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr));">
+          <input id="filter-search" type="text" class="input" placeholder="Search name, code, role..." />
+          <select id="filter-status" class="select">
+            <option value="">All Statuses</option>
+            <option value="BENCH">BENCH</option>
+            <option value="ALLOCATED">ALLOCATED</option>
+            <option value="TRAINING">TRAINING</option>
+            <option value="NOTICE_PERIOD">NOTICE PERIOD</option>
+            <option value="UNAVAILABLE">UNAVAILABLE</option>
+          </select>
+          <select id="filter-dept" class="select"><option value="">All Departments</option></select>
+          <select id="filter-skill" class="select"><option value="">Filter by Skill</option></select>
+          <select id="filter-prof" class="select" disabled>
+            <option value="">Min Proficiency</option>
+            <option value="1">Level 1+</option>
+            <option value="2">Level 2+</option>
+            <option value="3">Level 3+</option>
+            <option value="4">Level 4+</option>
+            <option value="5">Level 5+</option>
+          </select>
+        </div>
+
+        <div class="card-flush">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Employee</th>
+                  <th>Department</th>
+                  <th>Exp</th>
+                  <th>Status</th>
+                  <th>Top Skills</th>
+                  <th style="text-align:right;">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="employees-tbody"></tbody>
+            </table>
+          </div>
+          <div id="pagination-bar" class="card-header hidden" style="border-top:1px solid var(--border-color);border-bottom:none;">
+            <span id="page-info" class="text-xs text-muted"></span>
+            <div class="flex gap-2">
+              <button id="prev-page-btn" class="btn btn-outline btn-sm" type="button">Prev</button>
+              <button id="next-page-btn" class="btn btn-outline btn-sm" type="button">Next</button>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Add Employee Modal -->
+  <div id="emp-modal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Add New Employee</h3>
+        <button id="close-emp-modal" type="button" class="btn btn-outline btn-sm">✕</button>
+      </div>
+      <form id="create-emp-form" style="display:flex;flex-direction:column;gap:12px;">
+        <div class="grid-2" style="margin-bottom:0;gap:12px;">
+          <input id="new-code" required class="input" placeholder="Code (e.g. EMP-016)" />
+          <input id="new-name" required class="input" placeholder="Full Name" />
+        </div>
+        <input id="new-email" type="email" required class="input" placeholder="Email" />
+        <div class="grid-2" style="margin-bottom:0;gap:12px;">
+          <select id="new-dept" required class="select"><option value="">Select Department</option></select>
+          <input id="new-desig" required class="input" placeholder="Designation" />
+        </div>
+        <div class="grid-3" style="gap:12px;">
+          <input id="new-exp" type="number" step="0.5" min="0" required class="input" value="3.0" placeholder="Years Exp" />
+          <select id="new-status" class="select">
+            <option value="BENCH">BENCH</option>
+            <option value="TRAINING">TRAINING</option>
+            <option value="ALLOCATED">ALLOCATED</option>
+          </select>
+          <input id="new-loc" class="input" value="Remote" placeholder="Location" />
+        </div>
+        <div class="flex gap-2" style="justify-content:flex-end;margin-top:8px;">
+          <button id="cancel-emp-modal" type="button" class="btn btn-outline">Cancel</button>
+          <button type="submit" class="btn btn-primary">Create Employee</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="/js/employees.js"></script>
+</body>
+</html>

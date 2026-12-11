@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Allocations — BenchBridge</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/layout.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <link rel="stylesheet" href="/css/dashboard.css" />
+  <link rel="stylesheet" href="/css/responsive.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="app-sidebar" class="sidebar"></aside>
+    <div class="main-area">
+      <header id="app-topbar" class="topbar"></header>
+      <main class="main-content">
+        <div class="page-header">
+          <div>
+            <h2 id="alloc-title">Resource Allocation Workflow</h2>
+            <p id="alloc-sub">Manager-controlled shortlisting, approval, and allocation audit history</p>
+          </div>
+        </div>
+
+        <div class="card-flush mb-4">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Employee</th>
+                  <th>Project</th>
+                  <th>Match Score</th>
+                  <th>Period</th>
+                  <th>Status</th>
+                  <th>Decision / Notes</th>
+                  <th style="text-align:right;">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="alloc-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="alloc-history-card" class="card hidden">
+          <h3 id="alloc-history-title" class="mb-4">Allocation Audit History</h3>
+          <div id="alloc-history-list"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Reject Reason Modal -->
+  <div id="reject-modal" class="modal-backdrop hidden">
+    <div class="modal-box" style="max-width:440px;">
+      <div class="modal-header">
+        <h3 id="reject-modal-title">Reject Allocation Request</h3>
+        <button id="close-reject-modal" type="button" class="btn btn-outline btn-sm">✕</button>
+      </div>
+      <form id="reject-form" style="display:flex;flex-direction:column;gap:12px;">
+        <textarea id="reject-reason" required rows="3" class="textarea" placeholder="Provide reason for rejection (recorded in audit history)..."></textarea>
+        <div class="flex gap-2" style="justify-content:flex-end;">
+          <button id="cancel-reject-modal" type="button" class="btn btn-outline">Cancel</button>
+          <button type="submit" class="btn btn-danger">Confirm Reject</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="/js/allocations.js"></script>
+</body>
+</html>

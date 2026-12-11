@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Readiness Simulator — BenchBridge</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/layout.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <link rel="stylesheet" href="/css/dashboard.css" />
+  <link rel="stylesheet" href="/css/responsive.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="app-sidebar" class="sidebar"></aside>
+    <div class="main-area">
+      <header id="app-topbar" class="topbar"></header>
+      <main class="main-content">
+        <div class="page-header">
+          <div>
+            <h2>Bench-to-Project Readiness Simulator</h2>
+            <p>Simulate upskilling outcomes without modifying the employee's verified skill profile</p>
+          </div>
+        </div>
+
+        <div class="filter-bar" style="grid-template-columns:1fr 1fr;">
+          <div>
+            <label class="form-label" for="sim-emp">Employee</label>
+            <select id="sim-emp" class="select"></select>
+          </div>
+          <div>
+            <label class="form-label" for="sim-proj">Target Project</label>
+            <select id="sim-proj" class="select"></select>
+          </div>
+        </div>
+
+        <div class="card mb-4">
+          <div class="flex flex-wrap justify-between items-center gap-3 mb-4">
+            <h3 style="margin:0;">Simulated Training Proficiency Adjustments</h3>
+            <button id="sim-run-btn" type="button" class="btn btn-primary">Calculate Projected Readiness</button>
+          </div>
+          <div id="sim-sliders" class="grid-2" style="margin-bottom:0;"></div>
+        </div>
+
+        <div id="sim-result" class="card hidden" style="border-color:#c7d2fe;"></div>
+      </main>
+    </div>
+  </div>
+  <script type="module" src="/js/readiness.js"></script>
+</body>
+</html>

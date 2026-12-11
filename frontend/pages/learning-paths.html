@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Learning Paths — BenchBridge</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/layout.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <link rel="stylesheet" href="/css/dashboard.css" />
+  <link rel="stylesheet" href="/css/responsive.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="app-sidebar" class="sidebar"></aside>
+    <div class="main-area">
+      <header id="app-topbar" class="topbar"></header>
+      <main class="main-content">
+        <div class="page-header">
+          <div>
+            <h2>Learning Roadmaps &amp; Resources</h2>
+            <p>Personalized skill-gap training plans and reassessment workflow</p>
+          </div>
+          <select id="lp-emp" class="select hidden" style="width:260px;"></select>
+        </div>
+
+        <div id="lp-paths" style="display:flex;flex-direction:column;gap:16px;margin-bottom:24px;"></div>
+
+        <div class="card">
+          <h3 id="lp-cat-title" class="mb-4">Enterprise Learning Resource Catalog</h3>
+          <div id="lp-catalog" class="grid-3"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script type="module" src="/js/learning.js"></script>
+</body>
+</html>

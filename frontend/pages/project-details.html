@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project Requirements — BenchBridge</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/layout.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <link rel="stylesheet" href="/css/dashboard.css" />
+  <link rel="stylesheet" href="/css/responsive.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="app-sidebar" class="sidebar"></aside>
+    <div class="main-area">
+      <header id="app-topbar" class="topbar"></header>
+      <main class="main-content">
+        <div class="page-header">
+          <div>
+            <h2>Project Skill Requirements</h2>
+            <p>Define mandatory and preferred skills, proficiency levels, and 100% importance weights</p>
+          </div>
+          <select id="pd-proj-select" class="select" style="width:280px;"></select>
+        </div>
+
+        <form id="pd-req-form" class="card">
+          <div class="flex flex-wrap justify-between items-center mb-4">
+            <div class="flex items-center gap-2">
+              <span class="font-semibold">Requirement Matrix</span>
+              <span id="pd-weight-badge" class="badge badge-slate">Total Weight: 0% / 100%</span>
+            </div>
+            <button id="pd-add-btn" type="button" class="btn btn-outline btn-sm">+ Add Skill Requirement</button>
+          </div>
+          <div id="pd-rows" style="display:flex;flex-direction:column;gap:10px;"></div>
+          <div style="display:flex;justify-content:flex-end;margin-top:16px;">
+            <button id="pd-save-btn" type="submit" class="btn btn-primary">Save Requirements</button>
+          </div>
+        </form>
+      </main>
+    </div>
+  </div>
+  <script type="module" src="/js/project-details.js"></script>
+</body>
+</html>

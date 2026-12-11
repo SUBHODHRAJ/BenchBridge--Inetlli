@@ -4,7 +4,7 @@
 
 ```mermaid
 flowchart LR
-    UI["React 18 + Vite + Tailwind + Recharts (Port 5173 / 80)"] -->|HTTPS / REST + JWT| SEC["Spring Security + JWT Filter"]
+    UI["HTML5 + CSS3 + Vanilla JS (ES6+) + Chart.js (Port 5173 / 80)"] -->|HTTPS / REST + JWT| SEC["Spring Security + JWT Filter"]
     SEC --> CTRL["REST Controllers (/api/*)"]
     CTRL --> SVC["Business Services Layer"]
     SVC --> ME["MatchingEngineService (Deterministic Weighted Scoring)"]

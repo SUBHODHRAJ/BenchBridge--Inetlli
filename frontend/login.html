@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In — BenchBridge</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <link rel="stylesheet" href="/css/dashboard.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="login-page">
+  <div class="login-card">
+    <div class="login-hero">
+      <div class="brand-icon"><i data-lucide="briefcase"></i></div>
+      <div>
+        <h1 style="margin:0;font-size:1.25rem;font-weight:700;">BenchBridge</h1>
+        <p style="margin:2px 0 0;font-size:0.75rem;color:#c7d2fe;">Intelligent Bench &amp; Project Allocation</p>
+      </div>
+    </div>
+    <div class="login-body">
+      <h2 id="auth-heading" style="font-size:1.125rem;font-weight:700;margin-bottom:4px;">Sign in to your workspace</h2>
+      <p id="auth-sub" class="text-sm text-muted mb-4">Enter your enterprise credentials to continue.</p>
+
+      <div id="auth-error" class="hidden" style="margin-bottom:14px;padding:10px 12px;border-radius:8px;background:#fef2f2;border:1px solid #fecaca;color:#991b1b;font-size:0.85rem;"></div>
+
+      <form id="auth-form" style="display:flex;flex-direction:column;gap:14px;">
+        <div id="fullname-group" class="hidden">
+          <label class="form-label" for="fullName">Full Name</label>
+          <input id="fullName" type="text" class="input" placeholder="Alex Rivera" />
+        </div>
+        <div>
+          <label class="form-label" for="email">Email</label>
+          <input id="email" type="email" required class="input" placeholder="name@benchbridge.io" />
+        </div>
+        <div>
+          <label class="form-label" for="password">Password</label>
+          <input id="password" type="password" required minlength="6" class="input" placeholder="••••••••" />
+        </div>
+        <button id="submit-btn" type="submit" class="btn btn-primary" style="width:100%;padding:10px;">Sign In</button>
+      </form>
+
+      <div style="text-align:center;margin-top:14px;">
+        <button id="toggle-mode-btn" type="button" style="background:none;border:none;color:var(--indigo-700);font-size:0.8rem;font-weight:600;cursor:pointer;">
+          Need an employee account? Register
+        </button>
+      </div>
+
+      <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border-color);">
+        <div class="text-xs font-semibold text-muted" style="text-transform:uppercase;letter-spacing:0.04em;">
+          Quick-Fill Demo Accounts (Dev)
+        </div>
+        <div class="demo-grid">
+          <button type="button" class="demo-btn" data-email="admin@benchbridge.io">
+            <div class="font-semibold text-xs">Admin</div>
+            <div class="text-xs text-muted">admin@benchbridge.io</div>
+          </button>
+          <button type="button" class="demo-btn" data-email="rm1@benchbridge.io">
+            <div class="font-semibold text-xs">Resource Mgr</div>
+            <div class="text-xs text-muted">rm1@benchbridge.io</div>
+          </button>
+          <button type="button" class="demo-btn" data-email="pm1@benchbridge.io">
+            <div class="font-semibold text-xs">Project Mgr</div>
+            <div class="text-xs text-muted">pm1@benchbridge.io</div>
+          </button>
+          <button type="button" class="demo-btn" data-email="employee1@benchbridge.io">
+            <div class="font-semibold text-xs">Employee</div>
+            <div class="text-xs text-muted">employee1@benchbridge.io</div>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { login, register, redirectToRoleHome } from '/js/auth.js';
+    import { renderIcons } from '/js/ui.js';
+
+    renderIcons();
+    let isRegister = false;
+    const form = document.getElementById('auth-form');
+    const errorBox = document.getElementById('auth-error');
+    const fullNameGroup = document.getElementById('fullname-group');
+    const fullNameInput = document.getElementById('fullName');
+    const emailInput = document.getElementById('email');
+    const passwordInput = document.getElementById('password');
+    const submitBtn = document.getElementById('submit-btn');
+    const toggleBtn = document.getElementById('toggle-mode-btn');
+    const heading = document.getElementById('auth-heading');
+    const sub = document.getElementById('auth-sub');
+
+    toggleBtn.addEventListener('click', () => {
+      isRegister = !isRegister;
+      errorBox.classList.add('hidden');
+      fullNameGroup.classList.toggle('hidden', !isRegister);
+      fullNameInput.required = isRegister;
+      heading.textContent = isRegister ? 'Create Employee Account' : 'Sign in to your workspace';
+      sub.textContent = isRegister
+        ? 'Register a new account to manage your skills and learning.'
+        : 'Enter your enterprise credentials to continue.';
+      submitBtn.textContent = isRegister ? 'Create Account' : 'Sign In';
+      toggleBtn.textContent = isRegister
+        ? 'Already have an account? Sign in'
+        : 'Need an employee account? Register';
+    });
+
+    document.querySelectorAll('.demo-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (isRegister) toggleBtn.click();
+        emailInput.value = btn.dataset.email;
+        passwordInput.value = 'BenchBridge@2026';
+        errorBox.classList.add('hidden');
+      });
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      errorBox.classList.add('hidden');
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Please wait...';
+      try {
+        const user = isRegister
+          ? await register(emailInput.value.trim(), passwordInput.value, fullNameInput.value.trim())
+          : await login(emailInput.value.trim(), passwordInput.value);
+        redirectToRoleHome(user.role);
+      } catch (err) {
+        errorBox.textContent = err.message || 'Authentication failed';
+        errorBox.classList.remove('hidden');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = isRegister ? 'Create Account' : 'Sign In';
+      }
+    });
+  </script>
+</body>
+</html>
